@@ -1,3 +1,5 @@
+[![BloodPkg](https://bloodpkg.org/badge/cb-sigma/tetanus.svg)](https://bloodpkg.org/pkg/cb-sigma/tetanus/)
+
 <p align="center"><a href="art/tetanus.mp4"><img src="art/tetanus.png" alt="A smiling drop of blood with rust spots and a rusty nail in its head. Rust in blood = tetanus. Use Rust crates from Blood." width="860"></a></p>
 
 **tetanus** lets [Blood](https://blood-lang.org) programs use Rust crates. Name a crate, run your program.
