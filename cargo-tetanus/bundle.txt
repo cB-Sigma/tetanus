@@ -1,4 +1,4 @@
-==== 2292 cli_tests.blood
+==== 2555 cli_tests.blood
 namespace tetanus_cli
 
 priv fn uses(code: str) -> str { std.text.join(mentions(code).uses, " ") }
@@ -50,6 +50,11 @@ test "workspace members" {
     let w = "Workspace { members: [\".\", \"app\", \"pkg/*\", \"lib/**\"] }"
     assert is_member(w, "app") && is_member(w, "pkg/a") && is_member(w, "lib/a/b")
     assert !is_member(w, "tests/x") && !is_member(w, "pkg/a/b") && !is_member(w, "application")
+}
+
+test "the wrapper survives a Homebrew upgrade" {
+    assert lasting_path("/opt/homebrew/Cellar/tetanus/0.1.2/bin/tetanus") == "/opt/homebrew/opt/tetanus/bin/tetanus"
+    assert lasting_path("/home/sam/.tetanus/bin/tetanus") == "/home/sam/.tetanus/bin/tetanus"
 }
 
 ==== 23262 gen.blood
@@ -1042,10 +1047,10 @@ pub fn listing(plan: Plan, want: Vec<str>, text: str) -> str {
     out
 }
 
-==== 9988 main.blood
+==== 10300 main.blood
 namespace tetanus_cli
 
-pub const VERSION: str = "0.1.1"
+pub const VERSION: str = "0.1.2"
 
 /// Why a command stopped, written for the person or agent who ran it.
 @derive(Eq, Show) pub struct Stop { message: str }
@@ -1224,6 +1229,7 @@ priv fn windows() -> bool { std.os.target_os() == 2 }
 priv fn turn_on() needs { std.sys.Host } fails { Stop } {
     let dir = tool_dir()?
     let me = try { std.sys.Process.self_path()? } catch { std.sys.IoError { .. } => fail Stop { message: "cannot find my own path" } }
+    me = lasting_path(me)
     if windows() { write("$dir/blood.cmd", wrapper_cmd(me))? }
     else {
         write("$dir/blood", wrapper_sh(me))?
@@ -1232,6 +1238,12 @@ priv fn turn_on() needs { std.sys.Host } fails { Stop } {
     let path = std.sys.Env.var("PATH") ?? ""
     note("on: `blood run`, `build`, `test` and `check` now prepare the Rust crates your code uses.")
     if !path.contains(dir) { note("Put this first on your PATH, in your shell's startup file:\n  export PATH=\"$dir:$$PATH\"") }
+}
+
+/// Homebrew keeps each version in a folder of its own and deletes it on upgrade. `opt` always leads to the newest.
+pub fn lasting_path(me: str) -> str {
+    let mark = "/Cellar/tetanus/"
+    if me.contains(mark) { "${before(me, mark)}/opt/tetanus/bin/tetanus" } else { me.clone() }
 }
 
 priv fn turn_off() needs { std.sys.Host } fails { Stop } {
@@ -1309,7 +1321,7 @@ priv fn doctor(o: Opts) needs { std.sys.Host } fails { Stop } {
 ==== 184 package.blood
 Package {
     name: "tetanus_cli"
-    version: "0.1.1"
+    version: "0.1.2"
     entry: "tetanus_cli.main"
     deps: [Dep { name: "tetanus", source: .Path { path: "./rust/gen/blood" }, allow_ffi: true }]
 }

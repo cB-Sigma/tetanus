@@ -1,6 +1,6 @@
 namespace tetanus_cli
 
-pub const VERSION: str = "0.1.1"
+pub const VERSION: str = "0.1.2"
 
 /// Why a command stopped, written for the person or agent who ran it.
 @derive(Eq, Show) pub struct Stop { message: str }
@@ -179,6 +179,7 @@ priv fn windows() -> bool { std.os.target_os() == 2 }
 priv fn turn_on() needs { std.sys.Host } fails { Stop } {
     let dir = tool_dir()?
     let me = try { std.sys.Process.self_path()? } catch { std.sys.IoError { .. } => fail Stop { message: "cannot find my own path" } }
+    me = lasting_path(me)
     if windows() { write("$dir/blood.cmd", wrapper_cmd(me))? }
     else {
         write("$dir/blood", wrapper_sh(me))?
@@ -187,6 +188,12 @@ priv fn turn_on() needs { std.sys.Host } fails { Stop } {
     let path = std.sys.Env.var("PATH") ?? ""
     note("on: `blood run`, `build`, `test` and `check` now prepare the Rust crates your code uses.")
     if !path.contains(dir) { note("Put this first on your PATH, in your shell's startup file:\n  export PATH=\"$dir:$$PATH\"") }
+}
+
+/// Homebrew keeps each version in a folder of its own and deletes it on upgrade. `opt` always leads to the newest.
+pub fn lasting_path(me: str) -> str {
+    let mark = "/Cellar/tetanus/"
+    if me.contains(mark) { "${before(me, mark)}/opt/tetanus/bin/tetanus" } else { me.clone() }
 }
 
 priv fn turn_off() needs { std.sys.Host } fails { Stop } {

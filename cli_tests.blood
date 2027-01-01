@@ -50,3 +50,8 @@ test "workspace members" {
     assert is_member(w, "app") && is_member(w, "pkg/a") && is_member(w, "lib/a/b")
     assert !is_member(w, "tests/x") && !is_member(w, "pkg/a/b") && !is_member(w, "application")
 }
+
+test "the wrapper survives a Homebrew upgrade" {
+    assert lasting_path("/opt/homebrew/Cellar/tetanus/0.1.2/bin/tetanus") == "/opt/homebrew/opt/tetanus/bin/tetanus"
+    assert lasting_path("/home/sam/.tetanus/bin/tetanus") == "/home/sam/.tetanus/bin/tetanus"
+}
