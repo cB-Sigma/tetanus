@@ -30,7 +30,7 @@ The next `blood run` goes straight to your program. There are no bindings to wri
 
 ## Install
 
-You need [Blood](https://blood-lang.org) 0.0.25, [Rust](https://rustup.rs) and Clang 16 or newer.
+You need [Blood](https://blood-lang.org) 0.0.28, [Rust](https://rustup.rs) and Clang 16 or newer.
 
 ```sh
 cargo install cargo-tetanus && cargo tetanus

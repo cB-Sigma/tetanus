@@ -7,7 +7,7 @@ crates.
 cargo install cargo-tetanus && cargo tetanus
 ```
 
-You need Blood 0.0.25 and Clang 16 or newer. The second command builds the tool, since half of it is written in Blood,
+You need Blood 0.0.28 and Clang 16 or newer. The second command builds the tool, since half of it is written in Blood,
 and puts it in `~/.tetanus/bin`. It also adds a small `blood` wrapper there, which prepares Rust crates before
 `blood run`. Your Blood install is not changed.
 
