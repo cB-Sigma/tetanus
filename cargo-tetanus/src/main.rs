@@ -59,7 +59,7 @@ fn install(wrap: bool) -> Res<ExitCode> {
     // Past our own wrapper, which would call the tool that is being built.
     let path = env::join_paths(env::split_paths(&env::var_os("PATH").unwrap_or_default()).filter(|p| *p != bin))
         .map_err(|e| e.to_string())?;
-    need("blood", "--version", &path, "install Blood 0.0.28: https://blood-lang.org")?;
+    need("blood", "--version", &path, "install Blood 0.0.25 or newer: https://blood-lang.org")?;
     need("clang", "--version", &path, "install Clang 16 or newer (macOS: xcode-select --install)")?;
 
     let src = home.join("src").join(VERSION);

@@ -1,6 +1,6 @@
 Package {
     name: "tetanus_cli"
-    version: "0.1.0"
+    version: "0.1.1"
     entry: "tetanus_cli.main"
     deps: [Dep { name: "tetanus", source: .Path { path: "./rust/gen/blood" }, allow_ffi: true }]
 }

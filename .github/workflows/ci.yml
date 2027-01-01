@@ -10,10 +10,16 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        blood: [0.0.30]
+        include:
+          # the oldest version the README promises
+          - { os: ubuntu-24.04, blood: 0.0.25 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/blood
+        with:
+          version: ${{ matrix.blood }}
       - run: echo "$HOME/.tetanus/bin" >> "$GITHUB_PATH"
       - run: cargo-tetanus/bundle.sh --check
       - run: ./embed.sh --check

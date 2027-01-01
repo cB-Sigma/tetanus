@@ -1,6 +1,6 @@
 namespace tetanus_cli
 
-pub const VERSION: str = "0.1.0"
+pub const VERSION: str = "0.1.1"
 
 /// Why a command stopped, written for the person or agent who ran it.
 @derive(Eq, Show) pub struct Stop { message: str }

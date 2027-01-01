@@ -1045,7 +1045,7 @@ pub fn listing(plan: Plan, want: Vec<str>, text: str) -> str {
 ==== 9988 main.blood
 namespace tetanus_cli
 
-pub const VERSION: str = "0.1.0"
+pub const VERSION: str = "0.1.1"
 
 /// Why a command stopped, written for the person or agent who ran it.
 @derive(Eq, Show) pub struct Stop { message: str }
@@ -1309,7 +1309,7 @@ priv fn doctor(o: Opts) needs { std.sys.Host } fails { Stop } {
 ==== 184 package.blood
 Package {
     name: "tetanus_cli"
-    version: "0.1.0"
+    version: "0.1.1"
     entry: "tetanus_cli.main"
     deps: [Dep { name: "tetanus", source: .Path { path: "./rust/gen/blood" }, allow_ffi: true }]
 }

@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")"
 say() { printf '%s\n' "$*"; }
 need() { command -v "$1" >/dev/null 2>&1 || { say "missing: $1. $2" >&2; exit 1; }; }
-need blood "Install Blood 0.0.28 or newer: https://blood-lang.org"
+need blood "Install Blood 0.0.25 or newer: https://blood-lang.org"
 need cargo "Install Rust 1.82 or newer: https://rustup.rs"
 need clang "Install Clang 16 or newer (macOS: xcode-select --install)"
 

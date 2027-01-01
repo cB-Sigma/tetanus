@@ -1,12 +1,17 @@
 name: Install Blood
 description: The Blood compiler that tetanus is built and tested with
+inputs:
+  version:
+    description: A Blood version, or "latest"
+    default: 0.0.30
 runs:
   using: composite
   steps:
     - shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ inputs.version }}
       run: |
         curl -fsSL https://blood-lang.org/install.sh -o "$RUNNER_TEMP/install-blood.sh"
-        sh "$RUNNER_TEMP/install-blood.sh" --version 0.0.28
+        sh "$RUNNER_TEMP/install-blood.sh" --version "$VERSION"
         echo "$HOME/.blood/bin" >> "$GITHUB_PATH"

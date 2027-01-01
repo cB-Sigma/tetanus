@@ -1,0 +1,30 @@
+name: newest Blood
+
+# Blood is young and changes often. This installs tetanus with whatever version is newest today, the way a new user
+# would, so a break shows up here first.
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/blood
+        with:
+          version: latest
+      - run: blood --version
+      - name: The crate installs and works
+        run: cargo-tetanus/try.sh
+      - name: Tests
+        run: |
+          ./install.sh --no-wrap
+          export PATH="$HOME/.tetanus/bin:$PATH"
+          blood test
+          (cd tests/helpers && tetanus build && blood test)
+          (cd tests/crates && tetanus build && blood test)
