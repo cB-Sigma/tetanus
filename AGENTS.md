@@ -29,7 +29,8 @@ the scanner may be optimistic: rustc has the last word.
     cargo-tetanus/try.sh                    # installs from that package and uses it
 
 To release: set the same version in `cargo-tetanus/Cargo.toml` (and its `Cargo.lock`), `main.blood` and `package.blood`,
-run `cargo-tetanus/bundle.sh`, push, then run the Release workflow.
+run `cargo-tetanus/bundle.sh`, push, then run the Release workflow. The Homebrew tap (cB-Sigma/homebrew-tap)
+picks up the release by itself within 12 hours, and builds it with the Blood version in `.github/actions/blood/action.yml`.
 
 After changing `rust/scanner*` or the generators, run `tetanus build` here twice (the first run still uses the old
 tool) and commit `rust/gen`. If a bad generator breaks that, `git checkout rust/gen` brings back a working one.

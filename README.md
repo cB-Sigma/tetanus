@@ -36,9 +36,17 @@ You need [Blood](https://blood-lang.org) 0.0.25 or newer, [Rust](https://rustup.
 cargo install cargo-tetanus && cargo tetanus
 ```
 
-Run the same line to update. (From a checkout of this repository, `./install.sh` does the same.) It installs to `~/.tetanus/bin` and prints a line for your shell's startup file. That folder holds `tetanus` and a small
-`blood` wrapper, which prepares Rust crates and then runs the real `blood`. Your Blood install is not changed. Prefer no
-wrapper? `tetanus off`, and run `tetanus build` yourself when you use a new crate.
+Or with Homebrew, on Apple silicon or Linux:
+
+```sh
+brew install cb-sigma/tap/tetanus && tetanus on
+```
+
+Both print a line for your shell's startup file. It puts a small `blood` wrapper first on your `PATH`, which prepares Rust
+crates and then runs the real `blood`. Your Blood install is not changed. Prefer no wrapper? `tetanus off`, and run
+`tetanus build` yourself when you use a new crate.
+
+To update, run the Cargo line again, or `brew upgrade tetanus`. From a checkout of this repository, use `./install.sh`.
 
 People who run your finished program need none of this: the Rust code is inside it.
 
