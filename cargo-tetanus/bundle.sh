@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 make() {
-    git ls-files -- '*.blood' rust | grep -v '^tests/' | LC_ALL=C sort | while IFS= read -r f; do
+    git ls-files -- '*.blood' rust | grep -v -e '^tests/' -e '^install.blood$' | LC_ALL=C sort | while IFS= read -r f; do
         printf '==== %s %s\n' "$(wc -c < "$f" | tr -d ' ')" "$f"
         cat "$f"
         printf '\n'

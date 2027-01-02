@@ -1,0 +1,77 @@
+// Installs tetanus, which lets Blood programs use Rust crates:
+//
+//     curl -fsSLO https://raw.githubusercontent.com/cB-Sigma/tetanus/main/install.blood && blood run install.blood
+//
+// It downloads the newest release to ~/.tetanus, builds it there with the Blood and Rust you have, and adds a small
+// `blood` wrapper that prepares Rust crates. Run it again to update. After `--`, it takes `--no-wrap` for no wrapper.
+// TETANUS_HOME names another folder, and TETANUS_VERSION another version.
+namespace tetanus_install
+
+priv const REPO: str = "https://github.com/cB-Sigma/tetanus"
+
+@derive(Eq, Show) pub struct Stop { message: str }
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    try {
+        install()?
+        0
+    } catch {
+        Stop { message } => {
+            std.sys.Stdio.eprintln("tetanus was not installed: $message")
+            1
+        }
+    }
+}
+
+priv fn install() needs { std.sys.Host } fails { Stop } {
+    if std.os.target_os() == 2 {
+        fail Stop { message: "on Windows, use: cargo install cargo-tetanus && cargo tetanus" }
+    }
+    need("cargo", "install Rust: https://rustup.rs")?
+    need("clang", "install Clang 16 or newer (macOS: xcode-select --install)")?
+    need("curl", "install curl")?
+
+    let version = std.sys.Env.var("TETANUS_VERSION") ?? ""
+    if version == "" { version = newest()? }
+    let set = std.sys.Env.var("TETANUS_HOME") ?? ""
+    let home = if set != "" { set } else { "${std.sys.Env.var("HOME") ?? ""}/.tetanus" }
+    if !home.starts_with("/") { fail Stop { message: "HOME or TETANUS_HOME has to be a full path" } }
+
+    std.sys.Stdio.eprintln("downloading tetanus $version")
+    let source = "$home/src/$version"
+    let archive = "$home/src/$version.tar.gz"
+    try { std.sys.Fs.make_dir_all(source)? } catch { std.sys.IoError { .. } => fail Stop { message: "cannot make $source" } }
+    run("curl", ["-fsSL", "--proto", "=https", "-o", archive.clone(), "$REPO/archive/refs/tags/v$version.tar.gz"], ".", "there is no version $version, or GitHub cannot be reached")?
+    run("tar", ["-xzf", archive, "--strip-components=1", "-C", source.clone()], ".", "the download is damaged")?
+
+    let args: Vec<str> = ["install.sh"]
+    if std.sys.Env.arg(0) == .Some("--no-wrap") { args.push("--no-wrap") }
+    run("sh", args, source, "the build failed; see above")?
+}
+
+/// GitHub forwards `releases/latest` to the page of the newest release, whose address ends in its version.
+priv fn newest() -> str needs { std.sys.Process } fails { Stop } {
+    let c = std.sys.command("curl")
+    c.args = ["-fsS", "-o", "/dev/null", "-w", "%{redirect_url}", "$REPO/releases/latest"]
+    let out = try { std.sys.Process.run(c)?.stdout.clone() } catch { _ => "" }
+    let mark = "/releases/tag/v"
+    let i = std.text.find(out, mark) ?? out.len()
+    if i >= out.len() { fail Stop { message: "cannot ask GitHub for the newest version; are you online?" } }
+    std.text.trim(out[i + mark.len()..])
+}
+
+priv fn need(program: str, fix: str) needs { std.sys.Process } fails { Stop } {
+    let c = std.sys.command(program)
+    c.args = ["--version"]
+    try { let _ = std.sys.Process.run(c)? } catch { _ => fail Stop { message: "`$program` was not found; $fix" } }
+}
+
+/// Runs a program with its output on the terminal.
+priv fn run(program: str, args: Vec<str>, cwd: str, problem: str) needs { std.sys.Process } fails { Stop } {
+    let c = std.sys.command(program)
+    c.args = args.clone()
+    c.cwd = cwd.clone()
+    c.stdout = std.sys.Stream.Inherit
+    c.stderr = std.sys.Stream.Inherit
+    try { let _ = std.sys.Process.run(c)? } catch { _ => fail Stop { message: problem.clone() } }
+}

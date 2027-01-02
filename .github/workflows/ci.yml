@@ -31,5 +31,11 @@ jobs:
           tetanus doctor
           (cd tests/helpers && "$HOME/.tetanus/bin/blood" test)
           (cd tests/crates && "$HOME/.tetanus/bin/blood" test)
+      - name: The Blood installer installs the newest release
+        run: |
+          mkdir "$RUNNER_TEMP/get" && cp install.blood "$RUNNER_TEMP/get" && cd "$RUNNER_TEMP/get"
+          export TETANUS_HOME="$RUNNER_TEMP/get/home" PATH="$HOME/.blood/bin:$PATH"
+          blood run install.blood
+          "$TETANUS_HOME/bin/tetanus" doctor
       - name: The crate for crates.io installs and works
         run: PATH="$HOME/.blood/bin:$PATH" cargo-tetanus/try.sh

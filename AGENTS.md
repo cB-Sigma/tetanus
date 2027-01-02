@@ -9,6 +9,7 @@ and the tool calls it through a bridge it generated for itself.
 | `project.blood` | finds crate names in Blood code, installs them, runs cargo, connects the package |
 | `gen.blood`, `runtime.blood` | write the Rust bridge and the Blood bindings |
 | `listing.blood`, `guide.blood` | `tetanus list`, `help` and `guide` |
+| `install.blood` | the installer: downloads the newest release and runs its `install.sh` |
 | `helpers/*.rs` | ready-made files for trait-heavy crates; run `./embed.sh` after editing |
 | `rust/scanner.rs`, `rust/scanner/` | what can cross, worked out from Rust source with `syn` |
 | `rust/gen/` | the tool's own bridge. Generated, but committed, since building the tool needs it |

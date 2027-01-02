@@ -33,20 +33,21 @@ The next `blood run` goes straight to your program. There are no bindings to wri
 You need [Blood](https://blood-lang.org) 0.0.25 or newer, [Rust](https://rustup.rs) and Clang 16 or newer.
 
 ```sh
-cargo install cargo-tetanus && cargo tetanus
+curl -fsSLO https://raw.githubusercontent.com/cB-Sigma/tetanus/main/install.blood && blood run install.blood
 ```
 
-Or with Homebrew, on Apple silicon or Linux:
+The installer is [a Blood program](install.blood). If you would rather use Cargo, or Homebrew (Apple silicon or Linux):
 
 ```sh
-brew install cb-sigma/tap/tetanus && tetanus on
+cargo install cargo-tetanus && cargo tetanus          # with Cargo
+brew install cb-sigma/tap/tetanus && tetanus on       # or with Homebrew
 ```
 
-Both print a line for your shell's startup file. It puts a small `blood` wrapper first on your `PATH`, which prepares Rust
+Each prints a line for your shell's startup file. It puts a small `blood` wrapper first on your `PATH`, which prepares Rust
 crates and then runs the real `blood`. Your Blood install is not changed. Prefer no wrapper? `tetanus off`, and run
 `tetanus build` yourself when you use a new crate.
 
-To update, run the Cargo line again, or `brew upgrade tetanus`. From a checkout of this repository, use `./install.sh`.
+To update, run the same line again, or `brew upgrade tetanus`. From a checkout of this repository, use `./install.sh`.
 
 People who run your finished program need none of this: the Rust code is inside it.
 
